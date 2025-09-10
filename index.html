@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thornburg Design Studio — Manufacturing, Prototyping & Fabrication</title>
+  <meta name="description" content="Thornburg Design Studio provides rapid prototyping, precision fabrication, and design-for-manufacture services across the Midwest." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Thornburg Design Studio" />
+  <meta property="og:description" content="Manufacturing, Prototyping & Fabrication — serving the Midwest." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thornburgdesignstudio.com/" />
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- GA4 (replace G-XXXXXXX with your ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config','G-XXXXXXX');
+  </script>
+
+  <style>
+    /* ========== CSS Variables / Theme ========== */
+    :root{
+      --bg: #0f1113;
+      --surface: #16191d;
+      --text: #e8edf2;
+      --muted: #a8b0b8;
+      --line: #2a2f35;
+      --accent: #00AEEF; /* Electric Blue */
+      --accent-600:#008dc3;
+      --ok:#00c37a;
+      --warn:#f5b700;
+      color-scheme: dark light;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#ffffff; --surface:#f6f8fa; --text:#1c1c1c; --muted:#5d6670; --line:#e6e8eb; }
+    }
+    [data-theme="light"]{ --bg:#ffffff; --surface:#f6f8fa; --text:#1c1c1c; --muted:#5d6670; --line:#e6e8eb; }
+
+    /* Base */
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji"; background:var(--bg); color:var(--text);}
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%; height:auto; display:block}
+    .container{inline-size:min(1100px, 92vw); margin-inline:auto}
+    section{padding: clamp(48px, 7vw, 96px) 0; border-block-end:1px solid var(--line)}
+    h1,h2,h3{line-height:1.12; letter-spacing:-0.02em}
+    h1{font-size:clamp(2.2rem, 3.6vw, 3.5rem)}
+    h2{font-size:clamp(1.6rem, 2.4vw, 2.25rem)}
+    h3{font-size:clamp(1.2rem, 1.6vw, 1.375rem)}
+    p{color:var(--muted); font-size:clamp(1rem, 1.1vw, 1.06rem)}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:clamp(16px, 2vw, 28px)}
+    .btn{display:inline-flex; align-items:center; gap:.55rem; background:var(--accent); color:#001018; padding:.9rem 1.15rem; border-radius:12px; font-weight:600; border:1px solid transparent}
+    .btn:hover{background:var(--accent-600)}
+    .btn.sec{background:transparent; color:var(--text); border-color:var(--line)}
+    .chip{display:inline-block; padding:.35rem .6rem; border:1px solid var(--line); border-radius:999px; font-size:.85rem; color:var(--muted)}
+    .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:clamp(16px, 2vw, 22px)}
+    .kpi{font-weight:700; font-size:1.25rem}
+
+    /* Header / Sticky CTA */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(10px); background:color-mix(in srgb, var(--bg) 86%, transparent); border-bottom:1px solid var(--line)}
+    nav{display:flex; align-items:center; justify-content:space-between; padding:.8rem 0}
+    .nav-links{display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap}
+    .logo{display:flex; gap:.6rem; align-items:center; font-weight:800; letter-spacing:.03em}
+    .logo .dot{inline-size:9px; block-size:9px; background:var(--accent); border-radius:999px}
+
+    /* Hero */
+    .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+    .hero-wrap{display:grid; gap:28px; grid-template-columns:1.1fr .9fr; align-items:center}
+    @container (max-width: 900px){ .hero-wrap{grid-template-columns:1fr}}
+    .hero .media{
+      aspect-ratio: 16/10; border-radius:16px; overflow:hidden; position:relative; background:linear-gradient(135deg, #0b0e11, #17202a);
+      border:1px solid var(--line)
+    }
+    .hero video{inline-size:100%; block-size:100%; object-fit:cover}
+    .hero .glow{
+      position:absolute; inset:auto -20% -30% -20%; height:60%;
+      background:radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 28%, transparent) 0, transparent 60%);
+      filter:blur(30px); opacity:.65; pointer-events:none;
+    }
+
+    /* Capabilities / Industries */
+    .tiles{grid-template-columns:repeat(12, 1fr)}
+    .tiles > *{grid-column: span 6}
+    @media (min-width: 900px){
+      .tiles > *{grid-column: span 4}
+    }
+
+    /* Projects */
+    .project{display:grid; gap:16px}
+    .project .thumb{aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#0a0d10; border:1px solid var(--line)}
+
+    /* Testimonials */
+    blockquote{margin:0}
+    .quote{display:grid; gap:10px}
+    .quote p{color:var(--text)}
+
+    /* Contact */
+    form{display:grid; gap:14px}
+    input, select, textarea{
+      background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; width:100%;
+    }
+    textarea{min-height:140px; resize:vertical}
+    label{font-weight:600; font-size:.95rem}
+    .row{display:grid; gap:14px}
+    @media (min-width:720px){ .row{grid-template-columns:1fr 1fr} }
+
+    /* Footer */
+    footer{padding:40px 0}
+    .foot{display:flex; gap:18px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:22px}
+    .small{font-size:.95rem}
+
+    /* Motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
+      .hero .glow{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- ======= Header ======= -->
+  <header aria-label="Primary">
+    <div class="container">
+      <nav>
+        <div class="logo" aria-label="Thornburg Design Studio">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Thornburg Design Studio</span>
+        </div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#industries">Industries</a>
+          <a href="#projects">Projects</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact" class="btn">Start a Project</a>
+          <button id="themeToggle" class="btn sec" aria-label="Toggle theme">Toggle theme</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= Hero ======= -->
+  <section class="hero" id="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="chip">Manufacturing • Prototyping • Fabrication</span>
+        <h1>Precision built for ideas that need to move fast.</h1>
+        <p>Rapid prototyping, small-batch production, and design-for-manufacture—serving startups and enterprise teams across the Midwest.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px">
+          <a class="btn" href="#contact">Start a Project</a>
+          <a class="btn sec" href="#calendly">Book a Consultation</a>
+        </div>
+        <div style="display:flex; gap:18px; margin-top:16px">
+          <span class="kpi">ISO-ready process</span>
+          <span class="kpi">Rapid lead times</span>
+          <span class="kpi">DFM support</span>
+        </div>
+      </div>
+      <div class="media" aria-label="Workshop video">
+        <!-- Replace with your 4–8s loop at assets/hero-loop.mp4  -->
+        <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" preload="metadata">
+          <source src="assets/hero-loop.mp4" type="video/mp4" />
+        </video>
+        <div class="glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= About ======= -->
+  <section id="about">
+    <div class="container grid" style="grid-template-columns:1.1fr .9fr; align-items:start">
+      <div>
+        <h2>From concept to production-ready</h2>
+        <p>Thornburg Design Studio pairs modern prototyping tools with production-grade fabrication. We help product designers, medical device teams, aerospace/automotive engineers, and creatives turn ideas into durable, testable parts—fast.</p>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:16px">
+          <div class="card"><strong>3D Printing • CNC • Laser</strong><p class="muted">Rapid iterations and functional prototypes.</p></div>
+          <div class="card"><strong>Small-Batch Production</strong><p class="muted">Bridge the gap from prototype to manufacturing.</p></div>
+          <div class="card"><strong>Design-for-Manufacture</strong><p class="muted">Consultation to prevent costly rework.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Business Info</h3>
+        <p class="small"><strong>Phone:</strong> <a href="tel:17657174869">765-717-4869</a></p>
+        <p class="small"><strong>Hours:</strong> Mon–Fri, 9–5</p>
+        <p class="small"><strong>Region:</strong> Midwest, USA</p>
+        <div style="margin-top:10px">
+          <a class="btn" href="#contact">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Capabilities ======= -->
+  <section id="capabilities">
+    <div class="container">
+      <h2>Capabilities</h2>
+      <div class="grid tiles" style="margin-top:18px">
+        <div class="card">
+          <h3>Rapid Prototyping</h3>
+          <p>3D printing (FDM/SLA), CNC machining, and laser cutting for fast, testable parts.</p>
+        </div>
+        <div class="card">
+          <h3>Fabrication</h3>
+          <p>Precision parts, fixtures, and enclosures using aluminum alloys, steel, composites, and engineered plastics.</p>
+        </div>
+        <div class="card">
+          <h3>Design Support (DFM)</h3>
+          <p>Optimize for manufacturability: tolerance stacks, material choice, and process selection.</p>
+        </div>
+        <div class="card">
+          <h3>Small-Batch Production</h3>
+          <p>Bridge builds from dozens to low hundreds with reliable, repeatable quality.</p>
+        </div>
+        <div class="card">
+          <h3>Reverse Engineering</h3>
+          <p>Legacy components captured to CAD with repair/upgrade recommendations.</p>
+        </div>
+        <div class="card">
+          <h3>Documentation</h3>
+          <p>Traceability packs, drawings, and test notes to support regulated workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Industries ======= -->
+  <section id="industries">
+    <div class="container">
+      <h2>Industries Served</h2>
+      <div class="grid tiles" style="margin-top:18px">
+        <div class="card"><h3>Product Designers & Startups</h3><p>Rapid iterations, functional testing, and small-batch runs to meet investor timelines.</p></div>
+        <div class="card"><h3>Medical Devices</h3><p>High-precision prototypes, biocompatible materials, and documentation workflows.</p></div>
+        <div class="card"><h3>Automotive & Aerospace</h3><p>Lightweight, durable parts, tooling, and fixtures with tight tolerances.</p></div>
+        <div class="card"><h3>Industrial Equipment</h3><p>Custom machine parts, jigs, and enclosures with dependable lead times.</p></div>
+        <div class="card"><h3>Architects, Artists & Designers</h3><p>Creative fabrication for installations, models, and mixed-media builds.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Projects ======= -->
+  <section id="projects">
+    <div class="container">
+      <h2>Featured Projects</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); margin-top:18px">
+        <article class="project card">
+          <div class="thumb">
+            <img src="https://placehold.co/1200x675/png?text=Project+Video+Thumb" alt="Project placeholder thumbnail">
+          </div>
+          <h3>Ergonomic Medical Handle</h3>
+          <p class="muted"><strong>Problem:</strong> Grip fatigue in clinical trials. <strong>Solution:</strong> 3 SLA iterations + texture change. <strong>Outcome:</strong> 42% improved user scores.</p>
+        </article>
+        <article class="project card">
+          <div class="thumb">
+            <img src="https://placehold.co/1200x675/png?text=Tooling+Fixture" alt="Fixture placeholder">
+          </div>
+          <h3>Carbon-Fiber Tooling Fixture</h3>
+          <p class="muted"><strong>Problem:</strong> Heavy metal fixture slowed R&D. <strong>Solution:</strong> CF layup + aluminum inserts. <strong>Outcome:</strong> 63% weight reduction.</p>
+        </article>
+        <article class="project card">
+          <div class="thumb">
+            <img src="https://placehold.co/1200x675/png?text=Prototype+Enclosure" alt="Prototype enclosure placeholder">
+          </div>
+          <h3>IoT Enclosure Small-Batch</h3>
+          <p class="muted"><strong>Problem:</strong> Supply delays. <strong>Solution:</strong> CNC ABS + laser-cut acrylic. <strong>Outcome:</strong> 3-week pilot run delivered.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Testimonials ======= -->
+  <section id="testimonials">
+    <div class="container">
+      <h2>What Clients Say</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); margin-top:18px">
+        <blockquote class="card quote">
+          <p>“They solved our DFM snag and delivered parts in days, not weeks.”</p>
+          <cite class="muted">— Placeholder Name, Hardware Startup</cite>
+        </blockquote>
+        <blockquote class="card quote">
+          <p>“Excellent tolerances and documentation. Clinical team loved the ergonomics.”</p>
+          <cite class="muted">— Placeholder Name, Medical Device Lead</cite>
+        </blockquote>
+        <blockquote class="card quote">
+          <p>“Reliable partner for quick fixtures. Turnarounds beat our internal machine shop.”</p>
+          <cite class="muted">— Placeholder Name, R&amp;D Engineer</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Contact / RFQ ======= -->
+  <section id="contact">
+    <div class="container grid" style="grid-template-columns:1fr 1fr; align-items:start">
+      <div>
+        <h2>Start a Project</h2>
+        <p>Tell us about your build. You’ll get a copy of all details after submitting. We reply within one business day.</p>
+        <form id="rfq" aria-label="Request for quote form">
+          <div class="row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" required autocomplete="name" />
+            </div>
+            <div>
+              <label for="company">Company</label>
+              <input id="company" name="company" autocomplete="organization" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div>
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" name="phone" inputmode="tel" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="ptype">Project Type</label>
+              <select id="ptype" name="ptype" required>
+                <option value="" disabled selected>Select…</option>
+                <option>Rapid Prototyping</option>
+                <option>Fabrication</option>
+                <option>Design Support (DFM)</option>
+                <option>Small-Batch Production</option>
+                <option>Reverse Engineering</option>
+              </select>
+            </div>
+            <div>
+              <label for="timeline">Timeline</label>
+              <select id="timeline" name="timeline">
+                <option>ASAP</option>
+                <option>1–2 weeks</option>
+                <option>3–4 weeks</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="message">Project details</label>
+            <textarea id="message" name="message" placeholder="Materials, dimensions, tolerances, quantity…" required></textarea>
+          </div>
+          <div>
+            <label for="link">Link to files (optional)</label>
+            <input id="link" name="link" type="url" placeholder="Share Drive/Dropbox link" />
+          </div>
+          <button class="btn" type="submit">Send Details</button>
+          <p id="formStatus" class="muted" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="card" id="calendly">
+        <h3>Prefer to talk?</h3>
+        <p class="muted">Book a consultation. (Calendly embed placeholder — add your link later.)</p>
+        <a class="btn sec" href="#" aria-disabled="true">Calendly link coming soon</a>
+        <div style="margin-top:14px">
+          <h4>Downloadable brochures</h4>
+          <ul class="small">
+            <li><a href="docs/Thornburg-Capabilities.pdf" download>Capabilities Overview (PDF)</a></li>
+            <li><a href="docs/Materials-&-Processes.pdf" download>Materials &amp; Processes (PDF)</a></li>
+            <li><a href="docs/Project-Planner.pdf" download>Project Planner (PDF)</a></li>
+          </ul>
+        </div>
+        <div style="margin-top:14px">
+          <h4>Follow (placeholders)</h4>
+          <p class="small"><a href="#" aria-disabled="true" rel="nofollow">YouTube</a> • <a href="#" aria-disabled="true" rel="nofollow">Instagram</a> • <a href="#" aria-disabled="true" rel="nofollow">Facebook</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======= Footer ======= -->
+  <footer>
+    <div class="container foot">
+      <div class="small">&copy; <span id="year"></span> Thornburg Design Studio. All rights reserved.</div>
+      <div class="small">Phone: <a href="tel:17657174869">765-717-4869</a> • Mon–Fri 9–5</div>
+    </div>
+  </footer>
+
+  <!-- ======= Schema ======= -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"Thornburg Design Studio",
+    "url":"https://thornburgdesignstudio.com/",
+    "telephone":"+1-765-717-4869",
+    "areaServed":"US-Midwest",
+    "sameAs":[
+      "https://youtube.com/placeholder",
+      "https://instagram.com/placeholder",
+      "https://facebook.com/placeholder"
+    ],
+    "department": {
+      "@type": "LocalBusiness",
+      "name": "Thornburg Design Studio",
+      "openingHours": "Mo-Fr 09:00-17:00"
+    }
+  }
+  </script>
+
+  <!-- ======= JS (theme, RFQ, utilities) ======= -->
+  <script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle
+  const tt = document.getElementById('themeToggle');
+  const setTheme = t => document.documentElement.setAttribute('data-theme', t);
+  tt.addEventListener('click', () => {
+    const now = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    setTheme(now);
+    localStorage.setItem('theme', now);
+  });
+  (function(){ const t = localStorage.getItem('theme'); if(t) setTheme(t); })();
+
+  // RFQ form -> mailto + on-page summary
+  const form = document.getElementById('rfq');
+  const statusEl = document.getElementById('formStatus');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    // Basic validation
+    if(!data.email || !data.name || !data.ptype || !data.message){
+      statusEl.textContent = "Please complete required fields.";
+      return;
+    }
+    const subject = encodeURIComponent(`RFQ — ${data.ptype} — ${data.name} (${data.company||'No company'})`);
+    const body = [
+      `Name: ${data.name}`,
+      `Company: ${data.company||'-'}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone||'-'}`,
+      `Project Type: ${data.ptype}`,
+      `Timeline: ${data.timeline||'-'}`,
+      `Files Link: ${data.link||'-'}`,
+      ``,
+      `Project Details:`,
+      `${data.message}`
+    ].join('\n');
+
+    const mailto = `mailto:charlie@thornburgdesignstudio.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+
+    statusEl.innerHTML = "Thanks! Your email composer should open. If it didn’t, copy the details below and email them to <a href='mailto:charlie@thornburgdesignstudio.com'>charlie@thornburgdesignstudio.com</a>.";
+    // Provide copyable summary
+    const pre = document.createElement('pre');
+    pre.style.whiteSpace = 'pre-wrap';
+    pre.style.border = '1px solid var(--line)';
+    pre.style.padding = '12px';
+    pre.style.borderRadius = '12px';
+    pre.textContent = decodeURIComponent(body);
+    statusEl.after(pre);
+    form.reset();
+  });
+  </script>
+</body>
+</html>
